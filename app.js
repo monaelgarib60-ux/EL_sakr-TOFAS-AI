@@ -1,13 +1,21 @@
 
 const startBtn = document.getElementById("startBtn");
 const statusText = document.getElementById("status");
-const questionsBox = document.getElementById("questions");
-const counter = document.getElementById("counter");
-const progressFill = document.getElementById("progressFill");
 
-let completedQuestions = new Set();
+const studentCode = document.getElementById("studentCode");
+const password = document.getElementById("password");
+const grade = document.getElementById("grade");
+const language = document.getElementById("language");
 
-function createQuestions() {
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+function initializeQuestions() {
+  const questionsBox = document.getElementById("questions");
+
+  if (!questionsBox) return;
+
   questionsBox.innerHTML = "";
 
   for (let i = 1; i <= 20; i++) {
@@ -19,51 +27,34 @@ function createQuestions() {
     questionsBox.appendChild(item);
   }
 
-  updateProgress();
+  ProgressTracker.update();
 }
 
-function updateProgress() {
-  const total = completedQuestions.size;
-  counter.textContent = `${total} / 20`;
+startBtn.addEventListener("click", async () => {
+  const code = studentCode.value.trim();
+  const pass = password.value;
 
-  progressFill.style.width = `${(total / 20) * 100}%`;
-
-  document.querySelectorAll(".question").forEach((item, index) => {
-    if (completedQuestions.has(index + 1)) {
-      item.classList.add("completed");
-      item.textContent = `✓ سؤال ${index + 1}`;
-    }
-  });
-}
-
-startBtn.addEventListener("click", () => {
-  const studentCode =
-    document.getElementById("studentCode").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  const grade =
-    document.getElementById("grade").value;
-
-  const language =
-    document.getElementById("language").value;
-
-  if (!studentCode || !password) {
-    statusText.textContent =
-      "من فضلك أدخل كود الطالب وكلمة المرور";
-
+  if (!code || !pass) {
+    setStatus("من فضلك أدخل بيانات الطالب");
     return;
   }
 
-  statusText.textContent =
-    "تم تجهيز بيانات الإعدادات. يلزم ربط تسجيل الدخول بتكامل رسمي.";
+  startBtn.disabled = true;
+  setStatus("جارٍ تجهيز إعدادات المشروع...");
 
-  console.log({
-    grade,
-    language,
-    action: "training_assistant"
-  });
+  try {
+    TOFASSolver.setLanguage(language.value);
+
+    const result = await TOFASLogin.connect(code, pass);
+
+    setStatus(result.message);
+
+  } catch (error) {
+    setStatus("حدث خطأ أثناء تجهيز الاتصال");
+  } finally {
+    password.value = "";
+    startBtn.disabled = false;
+  }
 });
 
-createQuestions();
+initializeQuestions();

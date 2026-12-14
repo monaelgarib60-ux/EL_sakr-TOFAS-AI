@@ -3,24 +3,29 @@ const ProgressTracker = {
   totalQuestions: 20,
   completed: [],
 
-  markCompleted(questionNumber) {
+  init() {
+    this.completed = [];
+
+    this.render();
+  },
+
+  markCompleted(number) {
     if (
-      questionNumber < 1 ||
-      questionNumber > this.totalQuestions
-    ) {
-      return;
+      !Number.isInteger(number) ||
+      number < 1 ||
+      number > this.totalQuestions
+    ) return;
+
+    if (!this.completed.includes(number)) {
+      this.completed.push(number);
     }
 
-    if (!this.completed.includes(questionNumber)) {
-      this.completed.push(questionNumber);
-    }
-
-    this.update();
+    this.render();
   },
 
   reset() {
     this.completed = [];
-    this.update();
+    this.render();
   },
 
   getPercentage() {
@@ -29,17 +34,19 @@ const ProgressTracker = {
     );
   },
 
-  update() {
+  render() {
     const counter = document.getElementById("counter");
     const fill = document.getElementById("progressFill");
     const questions = document.querySelectorAll(".question");
 
-    if (!counter || !fill) return;
+    if (counter) {
+      counter.textContent =
+        `${this.completed.length} / ${this.totalQuestions}`;
+    }
 
-    counter.textContent =
-      `${this.completed.length} / ${this.totalQuestions}`;
-
-    fill.style.width = `${this.getPercentage()}%`;
+    if (fill) {
+      fill.style.width = `${this.getPercentage()}%`;
+    }
 
     questions.forEach((item, index) => {
       const number = index + 1;

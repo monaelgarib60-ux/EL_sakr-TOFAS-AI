@@ -1,0 +1,154 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0b0b14;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.header h1 {
+  font-size: 38px;
+  color: #a855f7;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #c084fc;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.header span {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.login-box,
+.progress-box {
+  background: #171725;
+  border: 1px solid #34304a;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #c084fc;
+  margin-bottom: 20px;
+  font-size: 21px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #ddd;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 14px;
+  background: #0e0e19;
+  border: 1px solid #49405e;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  border-color: #a855f7;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7e22ce, #a855f7);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#status {
+  text-align: center;
+  color: #c084fc;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #ddd;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #303044;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: #a855f7;
+  transition: width 0.3s;
+}
+
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.question {
+  background: #252538;
+  padding: 13px 5px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #41415a;
+}
+
+.question.completed {
+  background: #14532d;
+  border-color: #22c55e;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+  font-size: 12px;
+}

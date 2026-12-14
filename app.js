@@ -11,12 +11,10 @@ function setStatus(message) {
   statusText.textContent = message;
 }
 
-function initializeQuestions() {
-  const questionsBox = document.getElementById("questions");
+function renderQuestions() {
+  const container = document.getElementById("questions");
 
-  if (!questionsBox) return;
-
-  questionsBox.innerHTML = "";
+  container.innerHTML = "";
 
   for (let i = 1; i <= 20; i++) {
     const item = document.createElement("div");
@@ -24,10 +22,10 @@ function initializeQuestions() {
     item.className = "question";
     item.textContent = `سؤال ${i}`;
 
-    questionsBox.appendChild(item);
+    container.appendChild(item);
   }
 
-  ProgressTracker.update();
+  ProgressTracker.render();
 }
 
 startBtn.addEventListener("click", async () => {
@@ -39,22 +37,15 @@ startBtn.addEventListener("click", async () => {
     return;
   }
 
-  startBtn.disabled = true;
-  setStatus("جارٍ تجهيز إعدادات المشروع...");
+  TOFASSolver.setLanguage(language.value);
 
-  try {
-    TOFASSolver.setLanguage(language.value);
+  setStatus(
+    `تم تجهيز الإعدادات: ${
+      grade.value === "first" ? "أولى ثانوي" : "تانية ثانوي"
+    } - ${language.value}`
+  );
 
-    const result = await TOFASLogin.connect(code, pass);
-
-    setStatus(result.message);
-
-  } catch (error) {
-    setStatus("حدث خطأ أثناء تجهيز الاتصال");
-  } finally {
-    password.value = "";
-    startBtn.disabled = false;
-  }
+  password.value = "";
 });
 
-initializeQuestions();
+renderQuestions();

@@ -3,11 +3,21 @@ const TOFASSolver = {
   currentLanguage: "javascript",
 
   setLanguage(language) {
+    const supported = ["javascript", "python"];
+
+    if (!supported.includes(language)) {
+      throw new Error("لغة غير مدعومة");
+    }
+
     this.currentLanguage = language;
   },
 
   analyze(question, options) {
-    if (!question || !Array.isArray(options)) {
+    if (
+      typeof question !== "string" ||
+      !Array.isArray(options) ||
+      options.length < 2
+    ) {
       return {
         success: false,
         message: "بيانات السؤال غير مكتملة"
@@ -17,9 +27,9 @@ const TOFASSolver = {
     return {
       success: true,
       language: this.currentLanguage,
-      question: question,
+      question: question.trim(),
       options: options,
-      message: "السؤال جاهز للتحليل"
+      message: "تم تجهيز السؤال للتحليل"
     };
   },
 
@@ -27,7 +37,7 @@ const TOFASSolver = {
     return {
       question,
       answer,
-      explanation: reason || "لا يوجد شرح متاح",
+      explanation: reason || "أضف شرح الإجابة هنا",
       reviewed: true
     };
   }
